@@ -17,14 +17,14 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CXX) $(CXXFLAGS) -o $(NAME) $(OBJS)
 
-%.o: %.cpp %.hpp
+%.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	del /Q $(OBJS) 2> NUL || true
+	rm -f $(OBJS)
 
 fclean: clean
-	del /Q $(NAME).exe 2> NUL || del /Q $(NAME) 2> NUL || true
+	rm -f $(NAME)
 
 re: fclean all
 

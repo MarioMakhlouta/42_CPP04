@@ -53,10 +53,12 @@ void MateriaSource::learnMateria(AMateria* m)
     {
         if (_storage[i] == 0)
         {
-            _storage[i] = m;
+            _storage[i] = m->clone();
+            delete m;
             return;
         }
     }
+    delete m;
 }
 
 AMateria* MateriaSource::createMateria(std::string const& type)
